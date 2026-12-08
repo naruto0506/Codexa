@@ -1,0 +1,6 @@
+{
+  "name": "CodeMentor AI",
+  "description": "An interactive AI programming mentor, code reviewer, study assistant, and practice arena that guides students to understand mistakes and think independently.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

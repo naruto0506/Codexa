@@ -1,0 +1,320 @@
+{
+  "entities": {
+    "StudentProfile": {
+      "title": "StudentProfile",
+      "description": "Student learning preferences and aggregate progress counters",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "preferredLanguage": {
+          "type": "string",
+          "enum": ["python", "java", "c", "cpp", "javascript"]
+        },
+        "skillLevel": {
+          "type": "string",
+          "enum": ["beginner", "intermediate", "advanced"]
+        },
+        "hintStyle": {
+          "type": "string",
+          "enum": ["socratic", "conceptual", "step-by-step"]
+        },
+        "totalReviews": {
+          "type": "integer"
+        },
+        "problemsSolved": {
+          "type": "integer"
+        },
+        "conceptsLearned": {
+          "type": "integer"
+        },
+        "streakDays": {
+          "type": "integer"
+        },
+        "lastActiveDate": {
+          "type": "string",
+          "maxLength": 16
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "preferredLanguage",
+        "skillLevel",
+        "hintStyle",
+        "totalReviews",
+        "problemsSolved",
+        "conceptsLearned",
+        "streakDays",
+        "lastActiveDate",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CodeReview": {
+      "title": "CodeReview",
+      "description": "A submitted student code review and mentor diagnostic summary",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "language": {
+          "type": "string",
+          "enum": ["python", "java", "c", "cpp", "javascript"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "codeSnippet": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16000
+        },
+        "sampleInput": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "expectedOutput": {
+          "type": "string",
+          "maxLength": 2000
+        },
+        "understandingSummary": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "issueCount": {
+          "type": "integer"
+        },
+        "mistakeCategories": {
+          "type": "array",
+          "description": "Up to 12 mistake categories detected in the code"
+        },
+        "readabilityScore": {
+          "type": "integer"
+        },
+        "correctnessScore": {
+          "type": "integer"
+        },
+        "efficiencyScore": {
+          "type": "integer"
+        },
+        "structureScore": {
+          "type": "integer"
+        },
+        "timeComplexity": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "spaceComplexity": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "hintsRevealed": {
+          "type": "integer"
+        },
+        "revisionNumber": {
+          "type": "integer"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["in_progress", "resolved"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "language",
+        "title",
+        "codeSnippet",
+        "sampleInput",
+        "expectedOutput",
+        "understandingSummary",
+        "issueCount",
+        "mistakeCategories",
+        "readabilityScore",
+        "correctnessScore",
+        "efficiencyScore",
+        "structureScore",
+        "timeComplexity",
+        "spaceComplexity",
+        "hintsRevealed",
+        "revisionNumber",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "StudySession": {
+      "title": "StudySession",
+      "description": "A concept mentoring session in the Study Assistant",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "topic": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "conceptTag": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "lastSummary": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "messageCount": {
+          "type": "integer"
+        },
+        "understood": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "topic",
+        "conceptTag",
+        "lastSummary",
+        "messageCount",
+        "understood",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PracticeAttempt": {
+      "title": "PracticeAttempt",
+      "description": "A student submission for a practice arena challenge",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "challengeId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "challengeTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "language": {
+          "type": "string",
+          "enum": ["python", "java", "c", "cpp", "javascript"]
+        },
+        "difficulty": {
+          "type": "string",
+          "enum": ["beginner", "intermediate", "advanced"]
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["coding", "output_prediction", "debugging", "logic"]
+        },
+        "submittedAnswer": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16000
+        },
+        "passed": {
+          "type": "boolean"
+        },
+        "attemptsCount": {
+          "type": "integer"
+        },
+        "mistakeCategory": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "challengeId",
+        "challengeTitle",
+        "language",
+        "difficulty",
+        "mode",
+        "submittedAnswer",
+        "passed",
+        "attemptsCount",
+        "mistakeCategory",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/StudentProfile" },
+      "description": "Private student profile, preferences, and aggregate dashboard metrics"
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/CodeReview" },
+      "description": "Saved student code reviews and progressive hint state"
+    },
+    "/studySessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/StudySession" },
+      "description": "Student study assistant concept sessions"
+    },
+    "/practiceAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/PracticeAttempt" },
+      "description": "Student practice arena challenge attempts"
+    }
+  }
+}
